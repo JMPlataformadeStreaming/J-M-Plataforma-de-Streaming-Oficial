@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar | J&M</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="brand">J&M</div>
+      <h1>Recuperar contraseña</h1>
+      <p>Ingresa tu correo y te enviaremos un enlace.</p>
+
+      <form id="forgotForm">
+        <input type="email" id="forgotEmail" placeholder="Tu correo" required>
+        <button type="submit">Enviar enlace</button>
+      </form>
+
+     <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+  <button onclick="window.location.href='login.html'" class="btn-secundario">
+    ⬅ Volver al login
+  </button>
+</div>
+
+      <p id="forgotMessage" class="msg"></p>
+    </div>
+  </div>
+
+  <script src="./js/auth.js"></script>
+</body>
+</html>

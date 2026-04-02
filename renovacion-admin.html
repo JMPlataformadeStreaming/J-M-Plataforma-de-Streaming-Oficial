@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Renovaciones Admin | J&M</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="dashboard-page">
+
+  <!-- NAV -->
+  <header class="topbar-pro">
+    <div class="topbar-left">
+      <div class="brand-mini">J&M</div>
+      <div class="brand-name">Panel Renovaciones</div>
+    </div>
+
+    <nav class="topbar-menu">
+      <a href="dashboard.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="admin.html">Admin</a>
+      <a href="renovacion-admin.html" class="active">Renovaciones</a>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="logoutBtn" class="btn-nav-logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main class="panel-main">
+
+    <section class="admin-hero-pro">
+      <div class="admin-hero-glow"></div>
+
+      <div class="admin-hero-content">
+        <div class="admin-hero-badge">RENOVACIONES PRO</div>
+        <h1>Control de renovaciones 🔄</h1>
+        <p>
+          Aquí puedes gestionar todas las renovaciones de clientes, enviar WhatsApp,
+          crear nuevas órdenes y agregar días extra.
+        </p>
+      </div>
+    </section>
+
+    <!-- LISTA -->
+    <section style="margin-top: 30px;">
+      <div class="section-head-admin">
+        <div>
+          <h2>Servicios listos para renovar</h2>
+          <p>
+            Solo aparecen servicios activos (no cancelados ni rechazados).
+          </p>
+        </div>
+      </div>
+
+      <div id="adminRenewalsContainer" class="admin-renewals-list">
+        <p>Cargando renovaciones...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div id="adminToast" class="admin-toast"></div>
+
+  <!-- SCRIPT -->
+  <script src="./js/admin.js"></script>
+
+</body>
+</html>

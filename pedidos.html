@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos | J&M</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar-pro">
+    <div class="topbar-left">
+      <div class="brand-mini">J&M</div>
+      <div class="brand-name">J&M Plataforma de Streaming</div>
+    </div>
+
+    <nav class="topbar-menu">
+      <a href="dashboard.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito <span id="cartCount" class="cart-badge">0</span></a>
+      <a href="pedidos.html" class="active">Pedidos</a>
+      <a href="renovacion.html">Renovar</a>
+      <a href="admin.html" id="adminLink" style="display:none;">Admin</a>
+      <a href="crear-editar-productos.html" id="productAdminLink" style="display:none;">
+        Crear &amp; Editar Productos
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="logoutBtn" class="btn-nav-logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="orders-page-wrap">
+    <section class="orders-hero-pro">
+      <div class="orders-hero-glow"></div>
+
+      <div class="orders-hero-content">
+        <div class="orders-badge">CENTRO DE PEDIDOS</div>
+        <h1>Gestiona Tus Pedidos✨</h1>
+        <p>
+          Consulta el estado, sube comprobantes y comunícate por WhatsApp
+          desde una sola vista, con una experiencia más elegante y ordenada.
+        </p>
+      </div>
+    </section>
+
+    <section class="orders-header-bar-pro">
+      <div>
+        <h2>Mis pedidos</h2>
+        <p id="ordersCountText">Cargando pedidos...</p>
+      </div>
+
+      <div class="orders-header-actions">
+        <button onclick="window.location.href='catalogo.html'" class="btn-secundario">
+          ⬅ Ir al catálogo
+        </button>
+      </div>
+    </section>
+
+    <section id="myOrdersContainer" class="orders-grid-pro">
+      <p>Cargando pedidos...</p>
+    </section>
+
+    <!-- SOLO ADMIN -->
+    <section id="adminOrdersSection" class="panel-main" style="margin-top: 24px; display: none;">
+      <div class="section-head-admin">
+        <div>
+          <h2>Pedidos y comprobantes</h2>
+          <p>
+            Revisa comprobantes, confirma pagos, entrega cuentas, bloquea pedidos falsos
+            y luego usa “Editar” si necesitas volver a modificar.
+          </p>
+        </div>
+      </div>
+
+      <div id="adminOrdersContainer" class="admin-orders-grid">
+        <p>Cargando pedidos...</p>
+      </div>
+    </section>
+
+    <div id="customToast" class="custom-toast"></div>
+    <div id="adminToast" class="admin-toast"></div>
+  </main>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

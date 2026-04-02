@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva contraseña | J&M</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="brand">J&M</div>
+      <h1>Nueva contraseña</h1>
+      <p>Ingresa tu nueva contraseña.</p>
+
+      <form id="resetOnlyForm">
+        <input type="password" id="newPassword" placeholder="Nueva contraseña" required>
+        <button type="submit">Guardar contraseña</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="login.html">Volver al login</a>
+        <a href="dashboard.html" class="btn-volver">⬅ Volver al inicio</a>
+      </div>
+
+      <p id="resetOnlyMessage" class="msg"></p>
+    </div>
+  </div>
+
+  <script>
+    const token = new URLSearchParams(window.location.search).get("token");
+    const form = document.getElementById("resetOnlyForm");
+    const message = document.getElementById("resetOnlyMessage");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const password = document.getElementById("newPassword").value;
+
+      try {
+        const response = await fetch("http://localhost:5000/api/auth/reset-password", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token, password })
+        });
+
+        const data = await response.json();
+        message.textContent = data.message;
+
+        if (response.ok) {
+          setTimeout(() => {
+            window.location.href = "login.html";
+          }, 1200);
+        }
+      } catch (error) {
+        console.error(error);
+        message.textContent = "No se pudo conectar con el servidor";
+      }
+    });
+  </script>
+</body>
+</html>

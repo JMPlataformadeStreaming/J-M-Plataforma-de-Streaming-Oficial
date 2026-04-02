@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renovación | J&M</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="dashboard-page">
+  <header class="topbar-pro">
+    <div class="topbar-left">
+      <div class="brand-mini">J&M</div>
+      <div class="brand-name">J&M Plataforma de Streaming</div>
+    </div>
+
+    <nav class="topbar-menu">
+      <a href="dashboard.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito <span id="cartCount" class="cart-badge">0</span></a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="renovacion.html" class="active">Renovar</a>
+      <a href="admin.html" id="adminLink" style="display:none;">Admin</a>
+      <a href="crear-editar-productos.html" id="productAdminLink" style="display:none;">
+        Crear &amp; Editar Productos
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="logoutBtn" class="btn-nav-logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="renew-page-wrap">
+    <section class="renew-hero-pro">
+      <div class="renew-hero-glow"></div>
+
+      <div class="renew-hero-content">
+        <div class="renew-hero-badge">RENOVACIÓN PREMIUM</div>
+        <h1>Renueva tus servicios 🔄</h1>
+        <p>
+          Revisa vencimientos, días restantes y renueva antes del corte con
+          una vista más elegante, organizada y profesional.
+        </p>
+
+        <div class="renew-hero-actions">
+          <button onclick="window.location.href='pedidos.html'" class="btn-secundario">
+            ⬅ Ver pedidos
+          </button>
+          <button onclick="window.location.href='catalogo.html'" class="btn-glow">
+            Explorar catálogo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="renew-toolbar">
+      <div>
+        <h2>Servicios por renovar</h2>
+        <p id="renewCountText">Cargando renovaciones...</p>
+      </div>
+    </section>
+
+    <section id="renovacionesContainer" class="renew-grid-luxury">
+      <p>Cargando renovaciones...</p>
+    </section>
+
+    <section id="adminRenewalsSection" class="panel-main" style="margin-top: 26px; display: none;">
+      <div class="section-head-admin">
+        <div>
+          <h2>Renovaciones de clientes</h2>
+          <p>Gestiona renovaciones manuales y compensaciones con días extra.</p>
+        </div>
+      </div>
+
+      <div id="adminRenewalsContainer" class="admin-renewals-list">
+        <p>Cargando renovaciones...</p>
+      </div>
+    </section>
+
+    <div id="customToast" class="custom-toast"></div>
+    <div id="adminToast" class="admin-toast"></div>
+  </main>
+
+  <script src="./js/app.js"></script>
+  <script src="./js/renovacion.js"></script>
+</body>
+</html>

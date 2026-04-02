@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro | J&M</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="brand">J&M</div>
+      <h1>Crear cuenta</h1>
+      <p>Regístrate para ingresar al sistema.</p>
+
+      <form id="registerForm">
+        <input type="text" id="registerName" placeholder="Nombre completo" required>
+        <input type="email" id="registerEmail" placeholder="Correo electrónico" required>
+        <input type="password" id="registerPassword" placeholder="Contraseña" required>
+        <button type="submit">Registrarme</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="login.html">Ya tengo cuenta</a>
+      </div>
+
+      <p id="registerMessage" class="msg"></p>
+    </div>
+  </div>
+
+  <script src="./js/auth.js"></script>
+</body>
+</html>

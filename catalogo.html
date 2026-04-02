@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo | J&M</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="dashboard-page">
+
+  <header class="topbar-pro">
+    <div class="topbar-left">
+      <div class="brand-mini">J&M</div>
+      <div class="brand-name">J&M Plataforma de Streaming</div>
+    </div>
+
+    <nav class="topbar-menu">
+      <a href="dashboard.html">Inicio</a>
+      <a href="catalogo.html" class="active">Catálogo</a>
+      <a href="carrito.html">Carrito <span id="cartCount" class="cart-badge">0</span></a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="renovacion.html">Renovar</a>
+      <a href="admin.html" id="adminLink" style="display:none;">Admin</a>
+      <a href="crear-editar-productos.html" id="productAdminLink" style="display:none;">
+        Crear &amp; Editar Productos
+      </a>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="logoutBtn" class="btn-nav-logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="catalog-page-wrap">
+    <section class="catalog-hero">
+      <div class="catalog-hero-glow"></div>
+
+      <div class="catalog-hero-content">
+        <div class="catalog-badge">CATÁLOGO PREMIUM</div>
+        <h1>Servicios Digitales de Alta Calidad✨</h1>
+        <p>
+          Explora tu catálogo con una experiencia más elegante, visual y profesional.
+          Compra, agrega al carrito y gestiona todo desde una sola plataforma.
+        </p>
+
+        <div class="catalog-hero-actions">
+          <button onclick="window.location.href='dashboard.html'" class="btn-secundario">
+            ⬅ Volver al inicio
+          </button>
+
+          <button onclick="window.location.href='carrito.html'" class="btn-glow">
+            Ver carrito
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-toolbar">
+      <div class="catalog-toolbar-left">
+        <h2>Catálogo disponible</h2>
+        <p id="catalogCountText">Cargando productos...</p>
+      </div>
+
+      <div class="catalog-toolbar-right">
+        <input type="text" id="catalogSearch" class="catalog-search" placeholder="Buscar plataforma...">
+      </div>
+    </section>
+
+    <section class="catalog-category-bar">
+      <div class="catalog-category-title">Categoría</div>
+      <div id="catalogCategoryFilters" class="catalog-category-filters">
+        <button type="button" class="catalog-category-btn active" data-category="all">Todos</button>
+      </div>
+    </section>
+
+    <section id="productsContainer" class="catalog-grid-pro">
+      <p>Cargando catálogo...</p>
+    </section>
+  </main>
+
+  <div id="customToast" class="custom-toast"></div>
+
+  <div id="productModal" class="product-modal-overlay">
+    <div class="product-modal-box">
+      <div class="product-modal-header">
+        <h2 id="modalProductTitle">Detalle Producto</h2>
+        <button class="product-modal-close" onclick="closeProductModal()">×</button>
+      </div>
+
+      <div class="product-modal-body">
+        <div class="product-accordion-item">
+          <button class="product-accordion-btn" onclick="toggleProductAccordion(this)">
+            <span>CONDICIONES DE USO</span>
+            <span>˅</span>
+          </button>
+          <div class="product-accordion-content" id="modalProductConditions"></div>
+        </div>
+
+        <div class="product-accordion-item">
+          <button class="product-accordion-btn" onclick="toggleProductAccordion(this)">
+            <span>INFORMACIÓN DEL PRODUCTO</span>
+            <span>˅</span>
+          </button>
+          <div class="product-accordion-content" id="modalProductInfo"></div>
+        </div>
+
+        <div class="product-accordion-item">
+          <button class="product-accordion-btn" onclick="toggleProductAccordion(this)">
+            <span>DETALLE DE SOLICITUD</span>
+            <span>˅</span>
+          </button>
+          <div class="product-accordion-content" id="modalProductDetail"></div>
+        </div>
+      </div>
+
+      <div class="product-modal-footer">
+        <button class="btn-glow" onclick="closeProductModal()">Listo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
